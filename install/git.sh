@@ -50,5 +50,45 @@ fi
 ln -snf "$hooks_src" "$hooks_dst"
 echo "Linked $hooks_dst -> $hooks_src"
 
-echo "Git config linked. Set your identity with:"
+# The config-setup-* aliases in config/git/config run these scripts from
+# ~/.config/git/scripts, the same fixed path style as the hooks above.
+CONFIG_HOME="$HOME/.config"
+source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"  # link_config
+link_config "git/scripts" "git/scripts"
+
+# --- identity ------------------------------------------------------
+# Save the name and email in a git-ignored file in this repo. They are not
+# set globally. The config-setup-* aliases copy them into each repository.
+identity_file="$REPO_DIR/config/git/identity"
+
+# Ask for one identity value and save it in $identity_file. Does nothing if
+# the file already has the value. Prints the manual command and skips the
+# question if there is no terminal, or if the user enters nothing.
+#   $1 - git config key, such as user.name
+#   $2 - label shown in the question, such as "Git user name"
+ask_identity_value() {
+  local key="$1" label="$2" value
+
+  if git config --file "$identity_file" "$key" >/dev/null; then
+    return 0
+  fi
+
+  if [[ -t 0 ]]; then
+    # Ctrl+D makes read fail. Treat it as an empty answer, not a script error.
+    read -rp "$label: " value || true
+  fi
+
+  if [[ -z ${value:-} ]]; then
+    echo "Skipped $label. Save it later with:"
+    echo "  git config --file $identity_file $key \"...\""
+    return 0
+  fi
+
+  git config --file "$identity_file" "$key" "$value"
+}
+
+ask_identity_value user.name "Git user name"
+ask_identity_value user.email "Git user email"
+
+echo "Git config linked. In each repository, set your identity with:"
 echo "  git config-setup-name && git config-setup-email"

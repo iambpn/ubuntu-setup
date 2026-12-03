@@ -11,8 +11,11 @@
 	st = status
 	undo = reset --soft HEAD^
 	brr = branch --sort=-committerdate
-	config-setup-email = config user.email "bopon.maharjan@gmail.com"
-	config-setup-name = config user.name "'Bipin Maharjan'"
+	# There is no global name or email. These aliases copy the values that
+	# install/git.sh saved in config/git/identity (git-ignored) into the
+	# current repository's config. Run both in each repository.
+	config-setup-name = !~/.config/git/scripts/set-identity.sh user.name
+	config-setup-email = !~/.config/git/scripts/set-identity.sh user.email
 
 [pull]
 	rebase = false

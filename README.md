@@ -56,7 +56,10 @@ After a clean run, on top of the base Ubuntu install you'll have:
 - **Shell**: a `config/shell/rc.bash` snippet sourced from `~/.bashrc`,
   which also sets the terminal title so Zellij pane names stay useful.
 - **Git**: your global `~/.gitconfig` in place, with `delta` as the diff
-  pager. New Git worktrees copy `.env` from the main worktree. For bare
+  pager. There is no global git name or email. The install asks for
+  them once and saves them in the git-ignored `config/git/identity`. In
+  each repository, run `git config-setup-name && git config-setup-email`
+  to copy them into that repository's config. New Git worktrees copy `.env` from the main worktree. For bare
   repositories, `.env` is taken from the bare repository first, then the
   first registered worktree that contains it.
 - **Dev tools**: VS Code, Docker Engine + Buildx + Compose (your user added

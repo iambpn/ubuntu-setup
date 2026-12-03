@@ -1,7 +1,25 @@
 # Git configuration
 
 `install/git.sh` links this configuration to `~/.gitconfig` and the `hooks/`
-directory to `~/.config/git/hooks`.
+directory to `~/.config/git/hooks`. It also links the `scripts/` directory to
+`~/.config/git/scripts`.
+
+This configuration has no global name or email. `install/git.sh` asks for them
+once and saves them in `config/git/identity`. Git ignores that file, so your
+name and email stay out of this repository.
+
+In each repository, copy the saved values into that repository's config. Both
+aliases run `scripts/set-identity.sh`:
+
+```sh
+git config-setup-name && git config-setup-email
+```
+
+To change a saved value later:
+
+```sh
+git config --file config/git/identity user.email "you@example.com"
+```
 
 `hooks/post-checkout` handles the worktree creation check. It runs
 `hooks/post-checkout.d/copy-env.sh` for every new worktree.

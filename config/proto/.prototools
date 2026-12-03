@@ -10,7 +10,7 @@ npm = "bundled"
 bundled-npm = true
 
 # allow shared global dirs between different versions
-# might need to add '/home/acer/.proto/tools/node/globals/bin' to the PATH
+# might need to add '~/.proto/tools/node/globals/bin' to the PATH
 [tools.npm]
 shared-globals-dir = true
 
