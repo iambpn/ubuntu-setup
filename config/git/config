@@ -11,11 +11,12 @@
 	st = status
 	undo = reset --soft HEAD^
 	brr = branch --sort=-committerdate
-	# There is no global name or email. These aliases copy the values that
-	# install/git.sh saved in config/git/identity (git-ignored) into the
-	# current repository's config. Run both in each repository.
-	config-setup-name = !~/.config/git/scripts/set-identity.sh user.name
-	config-setup-email = !~/.config/git/scripts/set-identity.sh user.email
+	# There is no global name or email. config-identity saves a name and
+	# email for each SSH key in config/git/identity (git-ignored).
+	# config-setup sets the current repository's name and email from the
+	# SSH key that its remote uses.
+	config-setup = !~/.config/git/scripts/identity.sh setup
+	config-identity = !~/.config/git/scripts/identity.sh
 
 [pull]
 	rebase = false

@@ -1,2 +1,3 @@
-# Git name and email saved by install/git.sh. Kept out of this public repo.
+# Git name and email for each SSH key, saved by git config-identity. Kept out
+# of this public repo.
 config/git/identity

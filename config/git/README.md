@@ -4,22 +4,42 @@
 directory to `~/.config/git/hooks`. It also links the `scripts/` directory to
 `~/.config/git/scripts`.
 
-This configuration has no global name or email. `install/git.sh` asks for them
-once and saves them in `config/git/identity`. Git ignores that file, so your
-name and email stay out of this repository.
+This configuration has no global name or email. Instead, you save a name and
+email for each SSH key. They live in `config/git/identity`. Git ignores that
+file, so your names and emails stay out of this repository.
 
-In each repository, copy the saved values into that repository's config. Both
-aliases run `scripts/set-identity.sh`:
-
-```sh
-git config-setup-name && git config-setup-email
-```
-
-To change a saved value later:
+To manage them, run this command in a terminal:
 
 ```sh
-git config --file config/git/identity user.email "you@example.com"
+git config-identity
 ```
+
+It shows the saved identities and a menu with these actions:
+
+- **Add or change an identity:** Pick an SSH key from `~/.ssh`, or type a key
+  file name. Then enter the name and email. Press Enter to keep a saved value.
+- **Remove an identity:** Pick a saved key to delete its name and email.
+- **Quit**
+
+In each repository, run this command:
+
+```sh
+git config-setup
+```
+
+It reads the URL of the `origin` remote, or of the first remote if there is no
+`origin`. It asks `ssh -G` which key file `~/.ssh/config` selects for the host
+in that URL. Then it sets `user.name` and `user.email` in the repository's
+config to the values saved for that key. For example, a remote
+`git@work.github.com:org/repo.git` uses the key of `Host work.github.com`.
+
+The command stops with an error in these cases:
+
+- The remote uses HTTPS or a local path, so no SSH key applies.
+- No key file exists for the host.
+- No name and email are saved for the key.
+
+Both aliases run `scripts/identity.sh`.
 
 `hooks/post-checkout` handles the worktree creation check. It runs
 `hooks/post-checkout.d/copy-env.sh` for every new worktree.
