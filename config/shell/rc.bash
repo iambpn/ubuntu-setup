@@ -13,4 +13,4 @@ if [[ $- == *i* ]] && [[ ${TERM:-} != "dumb" ]] && command -v starship &>/dev/nu
 fi
 
 # Keep the laptop awake with the lid closed until Ctrl+C.
-alias insomnia='systemd-inhibit --what=handle-lid-switch sleep infinity'
+alias insomnia='echo "insomnia: lid close will not suspend. Press Ctrl+C to stop." && systemd-inhibit --what=handle-lid-switch sleep infinity'
