@@ -54,7 +54,9 @@ After a clean run, on top of the base Ubuntu install you'll have:
   Font (JetBrainsMono Nerd Font also installed), Starship prompt (path +
   git only, no user@host).
 - **Shell**: a `config/shell/rc.bash` snippet sourced from `~/.bashrc`,
-  which also sets the terminal title so Zellij pane names stay useful.
+  which also sets the terminal title so Zellij pane names stay useful,
+  and adds the `insomnia` alias. It keeps the laptop awake with the lid
+  closed until you press Ctrl+C.
 - **Git**: your global `~/.gitconfig` in place, with `delta` as the diff
   pager. There is no global git name or email. Run `git config-identity`
   to save a name and email for each SSH key in an interactive menu.

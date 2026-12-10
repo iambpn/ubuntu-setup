@@ -11,3 +11,6 @@ if [[ $- == *i* ]] && [[ ${TERM:-} != "dumb" ]] && command -v starship &>/dev/nu
   __pane_title() { printf '\033]0;%s\007' "${PWD/#$HOME/\~}"; }
   PROMPT_COMMAND="__pane_title${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 fi
+
+# Keep the laptop awake with the lid closed until Ctrl+C.
+alias insomnia='systemd-inhibit --what=handle-lid-switch sleep infinity'
