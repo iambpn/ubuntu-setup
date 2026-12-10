@@ -12,5 +12,7 @@ if [[ $- == *i* ]] && [[ ${TERM:-} != "dumb" ]] && command -v starship &>/dev/nu
   PROMPT_COMMAND="__pane_title${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 fi
 
-# Keep the laptop awake with the lid closed until Ctrl+C.
-alias insomnia='echo "insomnia: lid close will not suspend. Press Ctrl+C to stop." && systemd-inhibit --what=handle-lid-switch sleep infinity'
+# Keep the laptop awake with the lid closed or idle until Ctrl+C.
+# gnome-session-inhibit stops GNOME's idle suspend; systemd-inhibit stops lid suspend.
+# Manual suspend and the low-battery action still work.
+alias insomnia='echo "insomnia: lid close and idle will not suspend. Press Ctrl+C to stop." && gnome-session-inhibit --inhibit suspend --reason insomnia systemd-inhibit --what=handle-lid-switch --why=insomnia sleep infinity'

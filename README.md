@@ -56,7 +56,8 @@ After a clean run, on top of the base Ubuntu install you'll have:
 - **Shell**: a `config/shell/rc.bash` snippet sourced from `~/.bashrc`,
   which also sets the terminal title so Zellij pane names stay useful,
   and adds the `insomnia` alias. It keeps the laptop awake with the lid
-  closed until you press Ctrl+C.
+  closed or idle until you press Ctrl+C. Manual suspend and the
+  low-battery action still work.
 - **Git**: your global `~/.gitconfig` in place, with `delta` as the diff
   pager. There is no global git name or email. Run `git config-identity`
   to save a name and email for each SSH key in an interactive menu.
